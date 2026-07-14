@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE ULTIMATE DIRECTORY · by RAZ</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌘</text></svg>" />
+    <style>
+        /* ================================================================
+           ROOT · THE BONES
+           ================================================================ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #f5f0eb;
+            --bg-card: #ffffff;
+            --text: #1a1614;
+            --text-secondary: #4a3f38;
+            --muted: #7a6b62;
+            --border: #d6cbc2;
+            --border-dark: #b8a89c;
+            --accent: #c0392b;
+            --accent-hover: #a93226;
+            --gold: #e8b84b;
+            --gold-light: #f5d98a;
+            --shadow: 8px 8px 0px rgba(26, 22, 20, 0.10);
+            --shadow-hover: 10px 10px 0px rgba(26, 22, 20, 0.16);
+            --radius: 0px;
+            --font-serif: 'Georgia', 'Times New Roman', serif;
+            --font-mono: 'Courier New', 'Menlo', monospace;
+            --transition: all 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #161210;
+            --bg-card: #221e1a;
+            --text: #eee6de;
+            --text-secondary: #c4b8ae;
+            --muted: #8a7a6e;
+            --border: #3d3530;
+            --border-dark: #4d443e;
+            --accent: #e65c4a;
+            --accent-hover: #d94a38;
+            --gold: #c49b4a;
+            --gold-light: #d4b06a;
+            --shadow: 8px 8px 0px rgba(0, 0, 0, 0.35);
+            --shadow-hover: 10px 10px 0px rgba(0, 0, 0, 0.45);
+        }
+
+        [data-theme="sepia"] {
+            --bg: #f2ecd7;
+            --bg-card: #fdf6e3;
+            --text: #3e2e1f;
+            --text-secondary: #5a4a3a;
+            --muted: #7a654f;
+            --border: #c9b69a;
+            --border-dark: #b8a080;
+            --accent: #b5533a;
+            --accent-hover: #9e4530;
+            --gold: #d4a843;
+            --gold-light: #e8c870;
+            --shadow: 8px 8px 0px rgba(62, 46, 31, 0.10);
+            --shadow-hover: 10px 10px 0px rgba(62, 46, 31, 0.16);
+        }
+
+        [data-theme="retro"] {
+            --bg: #1a1210;
+            --bg-card: #2a1e18;
+            --text: #e8d4b0;
+            --text-secondary: #c4a88a;
+            --muted: #8a745e;
+            --border: #4a3a2e;
+            --border-dark: #5a4a3a;
+            --accent: #ff6b35;
+            --accent-hover: #e85a2a;
+            --gold: #e8b84b;
+            --gold-light: #f0cc70;
+            --shadow: 8px 8px 0px rgba(0, 0, 0, 0.50);
+            --shadow-hover: 10px 10px 0px rgba(0, 0, 0, 0.60);
+        }
+
+        [data-theme="matrix"] {
+            --bg: #0a0f0a;
+            --bg-card: #0f1a0f;
+            --text: #33ff33;
+            --text-secondary: #22cc22;
+            --muted: #118811;
+            --border: #1a3a1a;
+            --border-dark: #2a4a2a;
+            --accent: #44ff44;
+            --accent-hover: #66ff66;
+            --gold: #33ff33;
+            --gold-light: #66ff66;
+            --shadow: 8px 8px 0px rgba(0, 255, 0, 0.06);
+            --shadow-hover: 10px 10px 0px rgba(0, 255, 0, 0.10);
+            font-family: 'Courier New', monospace;
+        }
+
+        [data-theme="matrix"] .card p,
+        [data-theme="matrix"] .card .meta,
+        [data-theme="matrix"] .card .badge {
+            font-family: 'Courier New', monospace;
+        }
+
+        [data-theme="matrix"] .tab-btn,
+        [data-theme="matrix"] .filter-btn {
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* –– base –– */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-serif);
+            line-height: 1.7;
+            padding: 1.8rem 1.5rem 3rem;
+            max-width: 1340px;
+            margin: 0 auto;
+            transition: background 0.15s, color 0.15s;
+            min-height: 100vh;
+        }
+
+        /* –– scrollbar –– */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+            border-left: 1px solid var(--border);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border: 2px solid var(--bg);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-hover);
+        }
+
+        /* –– selection –– */
+        ::selection {
+            background: var(--gold);
+            color: var(--text);
+        }
+
+        /* ================================================================
+           HEADER · THE CROWN
+           ================================================================ */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-bottom: 0.5rem;
+            border-bottom: 4px double var(--border);
+            margin-bottom: 1.2rem;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+        }
+
+        .header-left h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-left .sub {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-style: italic;
+            font-family: var(--font-mono);
+            letter-spacing: 0.04em;
+        }
+
+        .header-left .sub strong {
+            color: var(--accent);
+            font-style: normal;
+        }
+
+        .header-right {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.2rem;
+            align-items: center;
+            margin-top: 0.4rem;
+        }
+
+        .header-right .badge-version {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background: var(--border);
+            padding: 0.15rem 0.8rem;
+            border-radius: 30px;
+            color: var(--muted);
+            border: 1px solid var(--border-dark);
+        }
+
+        .header-right .signature {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--muted);
+            background: var(--bg-card);
+            padding: 0.2rem 1rem;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .header-right .signature:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ================================================================
+           TOOLBAR · THE WORKBENCH
+           ================================================================ */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.5rem;
+            padding: 1.2rem 1.8rem;
+            background: var(--bg-card);
+            border: 2px solid var(--text);
+            box-shadow: var(--shadow);
+            margin-bottom: 1.8rem;
+            align-items: center;
+        }
+
+        .toolbar .search-wrap {
+            flex: 1 1 240px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .toolbar .search-wrap input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid var(--border);
+            padding: 0.5rem 0.2rem 0.4rem 1.8rem;
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--text);
+            outline: none;
+            transition: border 0.15s;
+        }
+
+        .toolbar .search-wrap input:focus {
+            border-bottom-color: var(--accent);
+        }
+
+        .toolbar .search-wrap .search-icon {
+            position: absolute;
+            left: 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .toolbar .search-wrap .shortcut {
+            position: absolute;
+            right: 0;
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            color: var(--muted);
+            background: var(--bg);
+            padding: 0.05rem 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            opacity: 0.5;
+        }
+
+        .toolbar .filters-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem 0.5rem;
+            align-items: center;
+        }
+
+        .toolbar .filters-wrap .filter-label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            margin-right: 0.2rem;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            padding: 0.2rem 0.9rem;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-secondary);
+            border-radius: 30px;
+        }
+
+        .filter-btn:hover {
+            background: var(--text);
+            color: var(--bg);
+            border-color: var(--text);
+        }
+
+        .filter-btn.active-filter {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .toolbar .theme-chooser {
+            display: flex;
+            gap: 0.3rem;
+            align-items: center;
+            margin-left: auto;
+            padding-left: 1rem;
+            border-left: 2px solid var(--border);
+        }
+
+        .theme-chooser button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-chooser button.active-theme {
+            border-color: var(--text);
+            box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text);
+        }
+
+        .theme-chooser button:hover {
+            transform: scale(1.08);
+        }
+
+        /* ================================================================
+           TABS · THE NAVIGATION
+           ================================================================ */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.1rem 0.8rem;
+            margin-bottom: 1.8rem;
+            border-bottom: 3px double var(--border);
+            padding-bottom: 0.3rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 0.4rem 0.2rem 0.3rem 0.2rem;
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            margin-right: 0.4rem;
+        }
+
+        .tab-btn:hover {
+            color: var(--text);
+        }
+
+        .tab-btn.active {
+            color: var(--text);
+            border-bottom-color: var(--accent);
+        }
+
+        .tab-btn .count {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            background: var(--border);
+            padding: 0.05rem 0.5rem;
+            border-radius: 30px;
+            margin-left: 0.3rem;
+            color: var(--muted);
+        }
+
+        .tab-btn.active .count {
+            background: var(--accent);
+            color: white;
+        }
+
+        .tab-btn .notif-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            margin-left: 0.2rem;
+            animation: pulse-dot 1.2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.2;
+            }
+        }
+
+        /* ================================================================
+           CONTENT · THE SOUL
+           ================================================================ */
+        .content {
+            margin-top: 0.2rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fade-up 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fade-up {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================================================================
+           DASHBOARD · THE HEART
+           ================================================================ */
+        .dashboard-hero {
+            background: var(--bg-card);
+            border: 2px solid var(--text);
+            padding: 1.8rem 2.2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-hero::after {
+            content: '⌘';
+            position: absolute;
+            bottom: -1.2rem;
+            right: 1.5rem;
+            font-size: 8rem;
+            color: var(--border);
+            opacity: 0.25;
+            font-weight: 700;
+            pointer-events: none;
+        }
+
+        .dashboard-hero .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1.5rem 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dashboard-hero .stat-item .stat-number {
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1.1;
+            display: block;
+            color: var(--text);
+        }
+
+        .dashboard-hero .stat-item .stat-label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+        }
+
+        .dashboard-hero .stat-item .stat-number.accent {
+            color: var(--accent);
+        }
+        .dashboard-hero .stat-item .stat-number.gold {
+            color: var(--gold);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-top: 2.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.4rem;
+        }
+
+        .section-title .section-emoji {
+            font-size: 1.4rem;
+        }
+
+        /* ================================================================
+           GRID · THE GALLERY
+           ================================================================ */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        /* ================================================================
+           CARD · THE MASTERPIECE
+           ================================================================ */
+        .card {
+            background: var(--bg-card);
+            border: 2px solid var(--text);
+            padding: 1.4rem 1.4rem 1.2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card .rank-tag {
+            position: absolute;
+            top: -0.6rem;
+            right: 1rem;
+            background: var(--gold);
+            padding: 0.05rem 0.9rem;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border: 2px solid var(--text);
+            box-shadow: 4px 4px 0 var(--text);
+            color: var(--text);
+        }
+
+        .card .rank-tag.r1 {
+            background: #f5c542;
+        }
+        .card .rank-tag.r2 {
+            background: #d6ccc4;
+        }
+        .card .rank-tag.r3 {
+            background: #c9a87c;
+        }
+
+        .card .card-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .card .card-icon {
+            font-size: 2.2rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .card .card-top h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-top: 0.1rem;
+        }
+
+        .card .card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.2rem 0.8rem;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .card .card-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.15rem;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            flex: 1;
+            margin-bottom: 0.8rem;
+        }
+
+        .card .card-footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid var(--border);
+            padding-top: 0.7rem;
+            margin-top: auto;
+        }
+
+        .card .badge {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background: var(--border);
+            padding: 0.1rem 0.7rem;
+            border-radius: 30px;
+            color: var(--muted);
+            border: 1px solid transparent;
+        }
+
+        .badge.popular {
+            background: #e8d5b5;
+            color: #4a372a;
+            border-color: #d4b890;
+        }
+        .badge.trusted {
+            background: #b8c9b0;
+            color: #1e3a2a;
+            border-color: #9ab890;
+        }
+        .badge.free {
+            background: #b5d0d4;
+            color: #0e3a3a;
+            border-color: #8ab8be;
+        }
+        .badge.open-source {
+            background: #d4c4e8;
+            color: #2a1e4a;
+            border-color: #b8a0d4;
+        }
+        .badge.legal {
+            background: #c4d4c4;
+            color: #1a3a1a;
+            border-color: #9ab89a;
+        }
+        .badge.huge {
+            background: #e8d0c0;
+            color: #4a2a1a;
+            border-color: #d4b8a0;
+        }
+        .badge.quality {
+            background: #c4d4e8;
+            color: #1a2a4a;
+            border-color: #90b0d4;
+        }
+        .badge.streaming {
+            background: #c4d4d4;
+            color: #1a3a3a;
+            border-color: #90b8b8;
+        }
+        .badge.direct {
+            background: #d4d4c4;
+            color: #3a3a1a;
+            border-color: #b8b890;
+        }
+        .badge.community {
+            background: #e8d4c4;
+            color: #4a2a1a;
+            border-color: #d4b8a0;
+        }
+        .badge.web {
+            background: #c4c4d4;
+            color: #1a1a4a;
+            border-color: #9090b8;
+        }
+        .badge.tv {
+            background: #d4c4c4;
+            color: #4a1a1a;
+            border-color: #b89090;
+        }
+        .badge.aggregator {
+            background: #d4d4d4;
+            color: #2a2a2a;
+            border-color: #b0b0b0;
+        }
+        .badge.fixes {
+            background: #d4c4d4;
+            color: #3a1a3a;
+            border-color: #b890b8;
+        }
+
+        .card .fave-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0 0.2rem;
+            color: var(--muted);
+            line-height: 1;
+        }
+
+        .card .fave-btn:hover {
+            transform: scale(1.25);
+        }
+
+        .card .fave-btn.favorited {
+            color: var(--accent);
+        }
+
+        .card .rating-display {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+            font-size: 0.8rem;
+            color: var(--gold);
+        }
+
+        .card .rating-display .rating-num {
+            color: var(--muted);
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+        }
+
+        /* ================================================================
+           EMPTY STATE
+           ================================================================ */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 1rem;
+            color: var(--muted);
+        }
+
+        .empty-state .big-emoji {
+            font-size: 3.6rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.2rem;
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+        }
+
+        /* ================================================================
+           FOOTER · THE COLOPHON
+           ================================================================ */
+        .footer {
+            margin-top: 4rem;
+            padding-top: 1.8rem;
+            border-top: 4px double var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem 2rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .footer .footer-left {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem 1.2rem;
+            align-items: center;
+        }
+
+        .footer .footer-left .brand {
+            font-weight: 600;
+            color: var(--text);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+        }
+
+        .footer .footer-left .brand em {
+            color: var(--accent);
+            font-style: normal;
+        }
+
+        .footer a {
+            color: var(--text-secondary);
+            text-decoration: underline wavy var(--gold) 1.5px;
+            text-underline-offset: 4px;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: var(--accent);
+        }
+
+        .footer .footer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.2rem;
+        }
+
+        .footer .footer-actions .action-btn {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            padding: 0.2rem 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-secondary);
+            border-radius: 30px;
+        }
+
+        .footer .footer-actions .action-btn:hover {
+            background: var(--text);
+            color: var(--bg);
+            border-color: var(--text);
+        }
+
+        /* ================================================================
+           TOASTS · THE WHISPERS
+           ================================================================ */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            z-index: 9999;
+            max-width: 360px;
+        }
+
+        .toast {
+            background: var(--bg-card);
+            border: 2px solid var(--text);
+            padding: 0.7rem 1.2rem;
+            box-shadow: var(--shadow);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            animation: toast-in 0.25s ease, toast-out 0.25s ease 2.8s forwards;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .toast .toast-close {
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            color: var(--muted);
+            margin-left: auto;
+            padding: 0 0.2rem;
+        }
+
+        .toast .toast-close:hover {
+            color: var(--text);
+        }
+
+        @keyframes toast-in {
+            0% {
+                opacity: 0;
+                transform: translateY(1.2rem);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes toast-out {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-0.8rem);
+            }
+        }
+
+        /* ================================================================
+           RESPONSIVE · THE ADAPTATION
+           ================================================================ */
+        @media (max-width: 820px) {
+            body {
+                padding: 1.2rem 0.8rem 2rem;
+            }
+            .header-left h1 {
+                font-size: 2.4rem;
+            }
+            .header-right .signature {
+                font-size: 0.65rem;
+                padding: 0.1rem 0.7rem;
+            }
+            .toolbar {
+                flex-direction: column;
+                padding: 1rem 1.2rem;
+            }
+            .toolbar .theme-chooser {
+                margin-left: 0;
+                padding-left: 0;
+                border-left: none;
+                padding-top: 0.5rem;
+                border-top: 2px solid var(--border);
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .toolbar .search-wrap input {
+                font-size: 0.9rem;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .dashboard-hero {
+                padding: 1.2rem 1.2rem;
+            }
+            .dashboard-hero .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            .dashboard-hero .stat-item .stat-number {
+                font-size: 2rem;
+            }
+            .tab-btn {
+                font-size: 0.9rem;
+                padding: 0.3rem 0.1rem;
+                margin-right: 0.4rem;
+            }
+            .footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+            }
+            .footer .footer-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .card .rank-tag {
+                font-size: 0.55rem;
+                padding: 0.05rem 0.6rem;
+                right: 0.8rem;
+                top: -0.5rem;
+            }
+            .card .card-top h3 {
+                font-size: 1.05rem;
+            }
+            .toast-container {
+                bottom: 1rem;
+                right: 1rem;
+                max-width: 280px;
+            }
+        }
+
+        @media (max-width: 460px) {
+            .header-left h1 {
+                font-size: 1.8rem;
+            }
+            .header-left .sub {
+                font-size: 0.7rem;
+            }
+            .dashboard-hero .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.6rem;
+            }
+            .dashboard-hero .stat-item .stat-number {
+                font-size: 1.6rem;
+            }
+            .card {
+                padding: 1rem;
+            }
+            .filter-btn {
+                font-size: 0.6rem;
+                padding: 0.1rem 0.6rem;
+            }
+            .tab-btn {
+                font-size: 0.8rem;
+                margin-right: 0.2rem;
+            }
+            .tab-btn .count {
+                font-size: 0.55rem;
+                padding: 0.02rem 0.4rem;
+            }
+            .section-title {
+                font-size: 1.2rem;
+            }
+            .toolbar .filters-wrap .filter-label {
+                font-size: 0.55rem;
+            }
+            .theme-chooser button {
+                width: 26px;
+                height: 26px;
+                font-size: 0.75rem;
+            }
+        }
+
+        /* ================================================================
+           SPECIAL · THE EASTER EGGS
+           ================================================================ */
+        .glitch-text {
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0%,
+            95%,
+            100% {
+                transform: translate(0);
+            }
+            96% {
+                transform: translate(-2px, 1px);
+            }
+            97% {
+                transform: translate(2px, -1px);
+            }
+            98% {
+                transform: translate(-1px, 2px);
+            }
+            99% {
+                transform: translate(1px, -2px);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .mt-1 {
+            margin-top: 0.5rem;
+        }
+        .mb-1 {
+            margin-bottom: 0.5rem;
+        }
+        .text-muted {
+            color: var(--muted);
+        }
+        .text-small {
+            font-size: 0.7rem;
+            font-family: var(--font-mono);
+        }
+
+        /* matrix-specific cursor blink */
+        [data-theme="matrix"] .tab-btn.active::after {
+            content: '▌';
+            animation: blink 0.8s step-end infinite;
+            margin-left: 0.2rem;
+        }
+
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- –– TOAST CONTAINER –– -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ================================================================
+    HEADER · THE CROWN
+    ================================================================ -->
+    <header class="header">
+        <div class="header-left">
+            <h1>⌘ THE DIRECTORY</h1>
+            <div class="sub">
+                handpicked · ranked by <strong>real people</strong> · zero fluff
+            </div>
+        </div>
+        <div class="header-right">
+            <span class="badge-version">v6.0 · 28 sources</span>
+            <span class="signature">✧ by <strong>RAZ</strong> &amp; AI</span>
+        </div>
+    </header>
+
+    <!-- ================================================================
+    TOOLBAR · THE WORKBENCH
+    ================================================================ -->
+    <div class="toolbar">
+        <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="search the directory…" onkeyup="handleSearch(event)" />
+            <span class="shortcut">⌘K</span>
+        </div>
+
+        <div class="filters-wrap">
+            <span class="filter-label">filter</span>
+            <button class="filter-btn active-filter" data-filter="all" onclick="applyFilter('all')">all</button>
+            <button class="filter-btn" data-filter="rank1" onclick="applyFilter('rank1')">#1</button>
+            <button class="filter-btn" data-filter="rank2" onclick="applyFilter('rank2')">#2</button>
+            <button class="filter-btn" data-filter="rank3" onclick="applyFilter('rank3')">#3</button>
+            <button class="filter-btn" data-filter="popular" onclick="applyFilter('popular')">🔥 popular</button>
+            <button class="filter-btn" data-filter="trusted" onclick="applyFilter('trusted')">✓ trusted</button>
+        </div>
+
+        <div class="theme-chooser">
+            <button class="active-theme" data-theme="default" onclick="setTheme('default')" title="cream">☀</button>
+            <button data-theme="dark" onclick="setTheme('dark')" title="dark">🌙</button>
+            <button data-theme="sepia" onclick="setTheme('sepia')" title="sepia">📜</button>
+            <button data-theme="retro" onclick="setTheme('retro')" title="retro">🕹</button>
+            <button data-theme="matrix" onclick="setTheme('matrix')" title="matrix">💚</button>
+        </div>
+    </div>
+
+    <!-- ================================================================
+    TABS · THE NAVIGATION
+    ================================================================ -->
+    <div class="tabs" id="tabContainer">
+        <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 dashboard</button>
+        <button class="tab-btn" data-tab="software" onclick="switchTab('software')">💻 software <span class="count" id="count-software">0</span></button>
+        <button class="tab-btn" data-tab="movies" onclick="switchTab('movies')">🎬 movies <span class="count" id="count-movies">0</span></button>
+        <button class="tab-btn" data-tab="anime" onclick="switchTab('anime')">🎌 anime <span class="count" id="count-anime">0</span></button>
+        <button class="tab-btn" data-tab="games" onclick="switchTab('games')">🎮 games <span class="count" id="count-games">0</span></button>
+        <button class="tab-btn" data-tab="books" onclick="switchTab('books')">📚 books <span class="count" id="count-books">0</span></button>
+        <button class="tab-btn" data-tab="favorites" onclick="switchTab('favorites')">❤️ favs <span class="count" id="count-favorites">0</span></button>
+    </div>
+
+    <!-- ================================================================
+    CONTENT · THE SOUL
+    ================================================================ -->
+    <div class="content">
+
+        <!-- –– DASHBOARD –– -->
+        <div id="tab-dashboard" class="tab-content active">
+            <div class="dashboard-hero">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number" id="heroTotal">0</span>
+                        <span class="stat-label">total sources</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number gold" id="heroFavs">0</span>
+                        <span class="stat-label">your favorites</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number accent" id="heroAvg">—</span>
+                        <span class="stat-label">average rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="heroTop" style="font-size:1.8rem;">—</span>
+                        <span class="stat-label">top pick</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <span class="section-emoji">🔥</span> trending now
+            </div>
+            <div class="grid" id="trendingGrid"></div>
+
+            <div class="section-title">
+                <span class="section-emoji">🏆</span> category champions
+            </div>
+            <div class="grid" id="topRatedGrid"></div>
+        </div>
+
+        <!-- –– CATEGORY TABS –– -->
+        <div id="tab-software" class="tab-content"><div class="grid" id="softwareGrid"></div></div>
+        <div id="tab-movies" class="tab-content"><div class="grid" id="moviesGrid"></div></div>
+        <div id="tab-anime" class="tab-content"><div class="grid" id="animeGrid"></div></div>
+        <div id="tab-games" class="tab-content"><div class="grid" id="gamesGrid"></div></div>
+        <div id="tab-books" class="tab-content"><div class="grid" id="booksGrid"></div></div>
+
+        <!-- –– FAVORITES –– -->
+        <div id="tab-favorites" class="tab-content">
+            <div class="flex-center" style="margin-bottom:1.5rem;">
+                <button class="filter-btn" onclick="exportFavorites()">📤 export</button>
+                <button class="filter-btn" onclick="document.getElementById('importInput').click()">📥 import</button>
+                <input type="file" id="importInput" accept=".json" style="display:none;" onchange="importFavorites(event)" />
+                <button class="filter-btn" onclick="shareFavorites()">🔗 share</button>
+                <button class="filter-btn" onclick="if(confirm('clear all favorites?')){favorites=[];localStorage.setItem('elite_favorites',JSON.stringify(favorites));renderAll();showToast('🗑','cleared');}">🗑 clear</button>
+            </div>
+            <div class="grid" id="favoritesGrid"></div>
+        </div>
+
+    </div>
+
+    <!-- ================================================================
+    FOOTER · THE COLOPHON
+    ================================================================ -->
+    <footer class="footer">
+        <div class="footer-left">
+            <span class="brand">⌘ <em>RAZ</em> · AI</span>
+            <span>a neutral link aggregator · no files hosted here</span>
+        </div>
+        <div class="footer-actions">
+            <button class="action-btn" onclick="showToast('📖','handcrafted by RAZ & AI · v6.0 · 28 sources · pure obsession')">about</button>
+            <button class="action-btn" onclick="showToast('⚖️','for educational reference only · all links point to 3rd party resources')">disclaimer</button>
+            <button class="action-btn" onclick="if(confirm('reset everything?')){localStorage.clear();location.reload();}">reset</button>
+        </div>
+    </footer>
+
+    <!-- ================================================================
+    JAVASCRIPT · THE ENGINE
+    ================================================================ -->
+    <script>
+        // ================================================================
+        // THE DATA · 28 HAND-PICKED SOURCES
+        // ================================================================
+
+        const DATA = {
+            software: [
+                { id: 'sw1', name: 'FileCR', desc: 'daily updates · portable apps · keygens · huge library', url: 'https://filecr.com',
+                    rank: 1, rating: 4.9, reviews: '2.8k', tags: ['popular', 'trusted'], icon: '💻' },
+                { id: 'sw2', name: 'GetIntoPC', desc: 'direct downloads · clean interface · productivity & creative suites',
+                    url: 'https://getintopc.com', rank: 2, rating: 4.7, reviews: '1.9k', tags: ['popular'], icon: '💻' },
+                { id: 'sw3', name: 'RuTracker', desc: '30M+ users · russian tracker · rare & legacy software',
+                    url: 'https://rutracker.org', rank: 3, rating: 4.6, reviews: '1.5k', tags: ['huge'], icon: '💻' },
+                { id: 'sw4', name: '4Download', desc: 'cracked apps & tools · minimal ads · frequent updates',
+                    url: 'https://4download.net', rank: 4, rating: 4.4, reviews: '892', tags: ['free'], icon: '💻' },
+                { id: 'sw5', name: 'CrackingPatching', desc: 'cracks · patches · keygens · community-verified',
+                    url: 'https://crackingpatching.com', rank: 5, rating: 4.3, reviews: '743', tags: ['community'],
+                icon: '💻' },
+                { id: 'sw6', name: 'Babiato', desc: 'wordpress plugins & themes · web dev resources', url: 'https://babiato.co',
+                    rank: 6, rating: 4.5, reviews: '1.1k', tags: ['popular', 'web'], icon: '💻' },
+            ],
+            movies: [
+                { id: 'mv1', name: 'YTS.mx', desc: 'gold standard · small 1080p files · imdb integration', url: 'https://yts.mx',
+                    rank: 1, rating: 4.9, reviews: '3.1k', tags: ['popular', 'trusted'], icon: '🎬' },
+                { id: 'mv2', name: '1337x', desc: 'massive library · community comments · reliable', url: 'https://1337x.to',
+                    rank: 2, rating: 4.8, reviews: '2.8k', tags: ['popular', 'huge'], icon: '🎬' },
+                { id: 'mv3', name: 'EZTV', desc: 'tv series specialist · fast uploads · multi-subs', url: 'https://eztvx.to',
+                    rank: 3, rating: 4.7, reviews: '1.5k', tags: ['tv'], icon: '🎬' },
+                { id: 'mv4', name: 'Vadapav', desc: 'direct downloads · no torrents · good for restricted networks',
+                    url: 'https://vadapav.mov', rank: 4, rating: 4.3, reviews: '620', tags: ['direct'], icon: '🎬' },
+                { id: 'mv5', name: 'Vegamovies', desc: 'direct downloads · 480p to 4K · series too', url: 'https://vegamovies.zone',
+                    rank: 5, rating: 4.2, reviews: '540', tags: ['direct'], icon: '🎬' },
+                { id: 'mv6', name: 'KAT', desc: 'kickass torrents proxy · huge movie & tv library', url: 'https://katcr.to',
+                    rank: 6, rating: 4.4, reviews: '980', tags: ['popular'], icon: '🎬' },
+            ],
+            anime: [
+                { id: 'an1', name: 'Nyaa.si', desc: 'the definitive anime index · raw · subbed · dubbed', url: 'https://nyaa.si',
+                    rank: 1, rating: 4.9, reviews: '2.1k', tags: ['popular', 'trusted'], icon: '🎌' },
+                { id: 'an2', name: 'GogoAnime', desc: 'streaming giant · simulcast · clean interface', url: 'https://gogoanime3.co',
+                    rank: 2, rating: 4.7, reviews: '1.8k', tags: ['popular', 'streaming'], icon: '🎌' },
+                { id: 'an3', name: 'Anime-Sama', desc: 'high-quality encodes · rare OVAs · active community',
+                    url: 'https://anime-sama.fr', rank: 3, rating: 4.6, reviews: '920', tags: ['quality'], icon: '🎌' },
+                { id: 'an4', name: 'Kayoanime', desc: 'direct downloads · good for collecting series', url: 'https://kayoanime.com',
+                    rank: 4, rating: 4.4, reviews: '650', tags: ['direct'], icon: '🎌' },
+                { id: 'an5', name: 'Rakun', desc: 'anime search engine · aggregates multiple sources', url: 'https://rakun.tv',
+                    rank: 5, rating: 4.3, reviews: '480', tags: ['aggregator'], icon: '🎌' },
+                { id: 'an6', name: 'Animk', desc: 'streaming & download · minimal ads', url: 'https://animk.info', rank: 6,
+                    rating: 4.2, reviews: '390', tags: ['streaming'], icon: '🎌' },
+            ],
+            games: [
+                { id: 'gm1', name: 'Fitgirl Repacks', desc: 'king of repacks · smallest sizes · no malware',
+                    url: 'https://fitgirl-repacks.site', rank: 1, rating: 4.9, reviews: '3.5k', tags: ['popular', 'trusted'],
+                    icon: '🎮' },
+                { id: 'gm2', name: 'SteamRIP', desc: 'direct downloads · pre-installed · fast servers', url: 'https://steamrip.com',
+                    rank: 2, rating: 4.7, reviews: '2.1k', tags: ['popular', 'direct'], icon: '🎮' },
+                { id: 'gm3', name: 'Hydra Launcher', desc: 'open-source launcher · multi-source · update checks',
+                    url: 'https://github.com/hydra1234/hydra-launcher', rank: 3, rating: 4.8, reviews: '1.4k',
+                    tags: ['open-source'], icon: '🎮' },
+                { id: 'gm4', name: '1337x Games', desc: 'games category · retro to AAA', url: 'https://1337x.to/cat/Games',
+                    rank: 4, rating: 4.5, reviews: '1.3k', tags: ['huge'], icon: '🎮' },
+                { id: 'gm5', name: 'GameCopyWorld', desc: 'cracks & game fixes · no-CD patches', url: 'https://gamecopyworld.com',
+                    rank: 5, rating: 4.3, reviews: '780', tags: ['fixes'], icon: '🎮' },
+                { id: 'gm6', name: 'RuTracker Games', desc: 'russian tracker · excellent for obscure titles',
+                    url: 'https://rutracker.org/forum/viewforum.php?f=899', rank: 6, rating: 4.4, reviews: '620',
+                    tags: ['huge'], icon: '🎮' },
+            ],
+            books: [
+                { id: 'bk1', name: "Anna's Archive", desc: 'largest open archive · merges libgen + z-library + sci-hub',
+                    url: 'https://annas-archive.org', rank: 1, rating: 4.9, reviews: '1.8k', tags: ['popular', 'trusted'],
+                    icon: '📚' },
+                { id: 'bk2', name: 'Libgen', desc: 'the original · 2.4M+ books · academic favorite', url: 'https://libgen.is',
+                    rank: 2, rating: 4.8, reviews: '2.3k', tags: ['popular', 'huge'], icon: '📚' },
+                { id: 'bk3', name: 'Z-Library', desc: 'fiction & non-fiction · clean ui · recommendations',
+                    url: 'https://zlibrary-asia.se', rank: 3, rating: 4.7, reviews: '1.5k', tags: ['popular'], icon: '📚' },
+                { id: 'bk4', name: 'Project Gutenberg', desc: 'public domain · legal · classic literature',
+                    url: 'https://gutenberg.org', rank: 4, rating: 4.6, reviews: '980', tags: ['legal', 'free'], icon: '📚' },
+            ]
+        };
+
+        // ================================================================
+        // STATE · THE MEMORY
+        // ================================================================
+
+        let favorites = JSON.parse(localStorage.getItem('elite_favorites') || '[]');
+        let currentFilter = 'all';
+        let searchQuery = '';
+        let currentTab = 'dashboard';
+
+        // ================================================================
+        // HELPERS · THE TOOLS
+        // ================================================================
+
+        function getRankClass(r) { return r === 1 ? 'r1' : r === 2 ? 'r2' : r === 3 ? 'r3' : ''; }
+
+        function getRankEmoji(r) { return r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : `#${r}`; }
+
+        function getStars(rating) {
+            let s = '';
+            for (let i = 0; i < 5; i++) s += i < Math.floor(rating) ? '★' : (i < rating ? '½' : '☆');
+            return s;
+        }
+
+        function isFaved(id) { return favorites.includes(id); }
+
+        function getTagBadge(t) {
+            const m = { popular: 'popular', trusted: 'trusted', 'open-source': 'open-source', free: 'free', legal: 'legal',
+                huge: 'huge', quality: 'quality', streaming: 'streaming', direct: 'direct', community: 'community',
+                web: 'web', tv: 'tv', aggregator: 'aggregator', fixes: 'fixes' };
+            return m[t] || '';
+        }
+
+        function getCategoryIcon(cat) {
+            const m = { software: '💻', movies: '🎬', anime: '🎌', games: '🎮', books: '📚' };
+            return m[cat] || '📁';
+        }
+
+        function showToast(icon, msg) {
+            const c = document.getElementById('toastContainer');
+            const t = document.createElement('div');
+            t.className = 'toast';
+            t.innerHTML =
+                `<span>${icon}</span><span>${msg}</span><button class="toast-close" onclick="this.parentElement.remove()">✕</button>`;
+            c.appendChild(t);
+            setTimeout(() => { if (t.parentElement) t.remove(); }, 3200);
+        }
+
+        // ================================================================
+        // THEMES · THE MOOD
+        // ================================================================
+
+        function setTheme(t) {
+            document.documentElement.setAttribute('data-theme', t);
+            localStorage.setItem('elite_theme', t);
+            document.querySelectorAll('.theme-chooser button').forEach(b => {
+                b.classList.toggle('active-theme', b.dataset.theme === t);
+            });
+            showToast('🎨', t + ' mode');
+        }
+
+        function loadTheme() {
+            const saved = localStorage.getItem('elite_theme') || 'default';
+            setTheme(saved);
+        }
+
+        // ================================================================
+        // RENDER · THE ART
+        // ================================================================
+
+        function renderCards(category, containerId, filter = 'all', query = '') {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            let items = DATA[category] || [];
+
+            if (filter === 'rank1') items = items.filter(i => i.rank === 1);
+            else if (filter === 'rank2') items = items.filter(i => i.rank === 2);
+            else if (filter === 'rank3') items = items.filter(i => i.rank === 3);
+            else if (filter === 'popular') items = items.filter(i => i.tags.includes('popular'));
+            else if (filter === 'trusted') items = items.filter(i => i.tags.includes('trusted'));
+
+            if (query) {
+                const q = query.toLowerCase();
+                items = items.filter(i =>
+                    i.name.toLowerCase().includes(q) ||
+                    i.desc.toLowerCase().includes(q) ||
+                    i.tags.some(t => t.includes(q))
+                );
+            }
+
+            items.sort((a, b) => a.rank - b.rank);
+
+            if (!items.length) {
+                container.innerHTML =
+                    `<div class="empty-state"><span class="big-emoji">🔍</span><h3>nothing here</h3><p>try a different filter or search term</p></div>`;
+                return;
+            }
+
+            container.innerHTML = items.map(item => `
+                <div class="card" onclick="window.open('${item.url}','_blank')">
+                    <span class="rank-tag ${getRankClass(item.rank)}">#${item.rank}</span>
+                    <div class="card-top">
+                        <span class="card-icon">${item.icon || getCategoryIcon(category)}</span>
+                        <h3>${getRankEmoji(item.rank)} ${item.name}</h3>
+                    </div>
+                    <div class="card-meta">
+                        <span>⭐ ${item.rating.toFixed(1)}</span>
+                        <span>📝 ${item.reviews || '—'}</span>
+                        ${item.tags.slice(0,2).map(t => `<span class="badge ${getTagBadge(t)}">${t}</span>`).join('')}
+                    </div>
+                    <p>${item.desc}</p>
+                    <div class="card-footer">
+                        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                            <span class="badge ${getRankClass(item.rank)}">#${item.rank} · top</span>
+                            <span class="rating-display">${getStars(item.rating)} <span class="rating-num">(${item.rating.toFixed(1)})</span></span>
+                        </div>
+                        <button class="fave-btn ${isFaved(item.id) ? 'favorited' : ''}" onclick="toggleFave('${item.id}', event)">${isFaved(item.id) ? '❤️' : '♡'}</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderFavorites() {
+            const container = document.getElementById('favoritesGrid');
+            const all = [];
+            Object.keys(DATA).forEach(cat => {
+                DATA[cat].forEach(item => { if (favorites.includes(item.id)) all.push({ ...item, category: cat }); });
+            });
+            if (!all.length) {
+                container.innerHTML =
+                    `<div class="empty-state"><span class="big-emoji">💔</span><h3>no favorites yet</h3><p>heart some sources to save them here</p></div>`;
+                return;
+            }
+            container.innerHTML = all.map(item => `
+                <div class="card" onclick="window.open('${item.url}','_blank')">
+                    <span class="rank-tag ${getRankClass(item.rank)}">#${item.rank}</span>
+                    <div class="card-top">
+                        <span class="card-icon">${item.icon || getCategoryIcon(item.category)}</span>
+                        <h3>${getRankEmoji(item.rank)} ${item.name}</h3>
+                    </div>
+                    <div class="card-meta">
+                        <span>📂 ${item.category}</span>
+                        <span>⭐ ${item.rating.toFixed(1)}</span>
+                        <span>📝 ${item.reviews || '—'}</span>
+                    </div>
+                    <p>${item.desc}</p>
+                    <div class="card-footer">
+                        <span class="badge ${getRankClass(item.rank)}">#${item.rank} · top</span>
+                        <button class="fave-btn favorited" onclick="toggleFave('${item.id}', event)">❤️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderDashboard() {
+            const all = [];
+            Object.keys(DATA).forEach(cat => {
+                DATA[cat].forEach(item => { all.push({ ...item, category: cat }); });
+            });
+            const trending = all.sort((a, b) => b.rating - a.rating).slice(0, 3);
+            const champs = Object.keys(DATA).map(cat => {
+                const sorted = [...DATA[cat]].sort((a, b) => a.rank - b.rank);
+                return { ...sorted[0], category: cat };
+            });
+
+            document.getElementById('trendingGrid').innerHTML = trending.map(item => `
+                <div class="card" onclick="window.open('${item.url}','_blank')">
+                    <div class="card-top">
+                        <span class="card-icon">${item.icon || getCategoryIcon(item.category)}</span>
+                        <h3>🔥 ${item.name}</h3>
+                    </div>
+                    <div class="card-meta">
+                        <span>📂 ${item.category}</span>
+                        <span>⭐ ${item.rating.toFixed(1)}</span>
+                        <span>📝 ${item.reviews || '—'}</span>
+                    </div>
+                    <p>${item.desc.slice(0,85)}…</p>
+                    <div class="card-footer">
+                        <span class="badge">${item.category}</span>
+                        <span class="rating-display">${getStars(item.rating)}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('topRatedGrid').innerHTML = champs.map(item => `
+                <div class="card" onclick="window.open('${item.url}','_blank')">
+                    <span class="rank-tag r1">🏆</span>
+                    <div class="card-top">
+                        <span class="card-icon">${item.icon || getCategoryIcon(item.category)}</span>
+                        <h3>${item.name}</h3>
+                    </div>
+                    <div class="card-meta">
+                        <span>📂 ${item.category}</span>
+                        <span>⭐ ${item.rating.toFixed(1)}</span>
+                        <span>📝 ${item.reviews || '—'}</span>
+                    </div>
+                    <p>${item.desc.slice(0,85)}…</p>
+                    <div class="card-footer">
+                        <span class="badge r1">#1 in ${item.category}</span>
+                        <span class="rating-display">${getStars(item.rating)}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            const total = all.length;
+            document.getElementById('heroTotal').textContent = total;
+            document.getElementById('heroFavs').textContent = favorites.length;
+            const avg = all.reduce((s, i) => s + i.rating, 0) / total || 0;
+            document.getElementById('heroAvg').textContent = avg.toFixed(1);
+            document.getElementById('heroTop').textContent = all.sort((a, b) => a.rank - b.rank)[0]?.name || '—';
+        }
+
+        function renderAll() {
+            Object.keys(DATA).forEach(cat => {
+                renderCards(cat, `${cat}Grid`, currentFilter, searchQuery);
+                document.getElementById(`count-${cat}`).textContent = DATA[cat].length;
+            });
+            renderFavorites();
+            renderDashboard();
+            document.getElementById('count-favorites').textContent = favorites.length;
+        }
+
+        // ================================================================
+        // INTERACTIONS · THE RESPONSE
+        // ================================================================
+
+        function toggleFave(id, e) {
+            e.stopPropagation();
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(f => f !== id);
+                showToast('💔', 'removed from favorites');
+            } else {
+                favorites.push(id);
+                showToast('❤️', 'added to favorites');
+            }
+            localStorage.setItem('elite_favorites', JSON.stringify(favorites));
+            renderAll();
+        }
+
+        function applyFilter(f) {
+            currentFilter = f;
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.toggle('active-filter', b.dataset.filter === f);
+            });
+            renderAll();
+        }
+
+        function performSearch() {
+            searchQuery = document.getElementById('searchInput').value.trim();
+            renderAll();
+        }
+
+        function handleSearch(e) {
+            if (e.key === 'Enter') performSearch();
+            clearTimeout(window._st);
+            window._st = setTimeout(performSearch, 250);
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.tab === tab);
+            });
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.toggle('active', el.id === `tab-${tab}`);
+            });
+            renderAll();
+        }
+
+        // ================================================================
+        // EXPORT · IMPORT · SHARE
+        // ================================================================
+
+        function exportFavorites() {
+            const data = JSON.stringify({ favorites, exported: new Date().toISOString(), version: 'v6.0' }, null, 2);
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `directory-favs-${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('📤', 'exported successfully');
+        }
+
+        function importFavorites(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (data.favorites && Array.isArray(data.favorites)) {
+                        favorites = data.favorites;
+                        localStorage.setItem('elite_favorites', JSON.stringify(favorites));
+                        renderAll();
+                        showToast('📥', `imported ${favorites.length} favorites`);
+                    } else showToast('❌', 'invalid format');
+                } catch { showToast('❌', 'failed to read file'); }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function shareFavorites() {
+            if (!favorites.length) { showToast('💔', 'no favorites to share'); return; }
+            const url = window.location.href + '?favs=' + btoa(JSON.stringify(favorites));
+            navigator.clipboard.writeText(url).then(() => showToast('🔗', 'link copied to clipboard')).catch(() => showToast(
+                '🔗', url));
+        }
+
+        // ================================================================
+        // KEYBOARD SHORTCUTS · THE POWER
+        // ================================================================
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.getElementById('searchInput').focus();
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key >= '1' && e.key <= '7') {
+                e.preventDefault();
+                const tabs = ['dashboard', 'software', 'movies', 'anime', 'games', 'books', 'favorites'];
+                switchTab(tabs[parseInt(e.key) - 1]);
+            }
+        });
+
+        // ================================================================
+        // INIT · THE BEGINNING
+        // ================================================================
+
+        loadTheme();
+        renderAll();
+        showToast('⌘', 'THE DIRECTORY · v6.0 · by RAZ & AI');
+
+        console.log('╔══════════════════════════════════════╗');
+        console.log('║  ⌘ THE DIRECTORY · v6.0            ║');
+        console.log('║  ✧ by RAZ & AI                     ║');
+        console.log(`║  📦 ${Object.values(DATA).reduce((s,a) => s + a.length, 0)} handpicked sources      ║`);
+        console.log(`║  ❤️ ${favorites.length} favorites saved       ║`);
+        console.log('║  ⌨️  Ctrl+K = search                  ║');
+        console.log('║  ⌨️  Ctrl+1-7 = switch tabs         ║');
+        console.log('╚══════════════════════════════════════╝');
+    </script>
+
+</body>
+</html>
